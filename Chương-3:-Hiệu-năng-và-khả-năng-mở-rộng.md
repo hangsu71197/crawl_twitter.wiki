@@ -3,8 +3,7 @@ Chương này đề cập đến hiệu năng và khả năng mở rộng của 
 
 Trong trường hợp này, tôi sử dụng định nghĩa dưới đây cho khả năng mở rộng:
 
-                Khả năng mở rộng là khả năng của hệ thống, mạng, hoặc tiến trình của để xử lý một lượng công việc ngày 
-                càng tăng lên theo một phương pháp khả thi hoặc khả năng của nó được mở rộng để đáp ứng sự tăng trưởng đó.
+Khả năng mở rộng là khả năng của hệ thống, mạng, hoặc tiến trình của để xử lý một lượng công việc ngày càng tăng lên theo một phương pháp khả thi hoặc khả năng của nó được mở rộng để đáp ứng sự tăng trưởng đó.
 
                                                                                                               • Wikipedia
 
