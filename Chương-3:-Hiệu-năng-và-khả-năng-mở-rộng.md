@@ -1,13 +1,15 @@
-## Cấu trúc của một chỉ mục 
-"**Chỉ mục (index)** làm tăng tốc độ của câu truy vấn” đó là một cách giải thích đơn giản nhất về chỉ mục mà tôi từng nghe trước đây. Mặc dù nó đã diễn tả khía cạnh quan trọng nhất của một chỉ mục nhưng thật không may nó không đủ cho cuốn sách này. Chương này sẽ mô tả cấu trục của chỉ mục nhưng cũng không đi quá sâu vào chi tiết. Nó sẽ cung cấp đủ kiến thức để bạn có thể hiểu các phần liên quan đến hiệu suất của SQL được nhắc đến trong các phần tiếp theo của cuốn sách. 
-Một chỉ mục là một cấu trúc riêng biệt trong cơ sở dữ liệu, nó được tạo ra bằng câu lệnh _create index_. Nó cần có không gian lưu trữ riêng trên thiết bị lưu trữ (đĩa cứng) và có một phần bản sao của dữ liệu của bảng được lập chỉ mục. Điều này có nghĩa rằng việc tạo ra một chỉ mục là có sự dư thừa về dữ liệu. Tạo một chỉ mục không thay đổi dữ liệu của các bảng; nó chỉ tạo một cấu trúc dữ liệu mới và nó trỏ đến bảng. Tóm lại một chỉ mục giống như phần mục lục của một quyển sách, nó có không gian riêng (cần phải lưu trữ như dữ liệu) và có chỉ dẫn đến các thông tin (dòng dữ liệu trong bảng)thực sự được lưu trữ tại các nơi khác nhau trên thiết bị lưu trữ vật lý (thường qua hệ thống quản lý tập tin, lưu trên đĩa cứng).
+# Chương 3: Hiệu năng và khả năng mở rộng
+Chương này đề cập đến hiệu năng và khả năng mở rộng của cơ sở dữ liệu. 
 
-| Các chỉ mục nhóm cụm – Clustered indexes |
-| ------------------------------------------ |
-| Khi nhắc đến chỉ mục, thông thường ta hay nghĩ ngay đến cấu trúc dữ liệu nằm ngoài bảng dữ liệu như trình bày ở trên. Các chỉ mục này được gọi là chỉ mục không nhóm cụm – nonclustered index. Tuy nhiên thực tế như trong SQL Server và MySQL còn một dạng tổ chức chỉ mục khác gọi là chỉ mục nhóm cụm – clustered index. Với chỉ mục nhóm cụm, các bảng dữ liệu thực sự được tổ chức, lưu trữ sắp xếp theo thuộc tính được đánh chỉ mục. Các bảng này được gọi là Index-Organized Tables (IOT) trong Oracle database.
-Chương 5, “Clustering Data” sẽ mô tả chi tiết hơn và giải thích các ưu điểm, nhược điểm của chỉ mục dạng này. Trong chương này, khi nhắc tới chỉ mục là nói tới chỉ mục không nhóm cụm – nonclustered index. |
+Trong trường hợp này, tôi sử dụng định nghĩa dưới đây cho khả năng mở rộng:
 
+                Khả năng mở rộng là khả năng của hệ thống, mạng, hoặc tiến trình của để xử lý một lượng công việc ngày 
+                càng tăng lên theo một phương pháp khả thi hoặc khả năng của nó được mở rộng để đáp ứng sự tăng trưởng đó.
 
-Tìm kiếm trong chỉ mục giống như là tìm kiếm trong một danh mục điện thoại. Điểm mấu chốt ở đây là tất các mục được sắp xếp theo một thứ tự được định nghĩa trước. Thực hiện tìm dữ liệu trong một tập dữ liệu đã được sắp xếp là nhanh và dễ dàng hơn bởi vì đã có thứ hạng sắp xếp cho các phần tử.
-Tuy nhiên chỉ mục phức tạp hơn so với một danh mục điện thoại vì nó phải thay đổi liên tục. Việc cập nhật một danh mục điện thoại cho mọi thay đổi là không thể vì một lý do đơn giản là không có chỗ trống giữa các phần tử để có thể thêm một phần tử mới. Nó chỉ có thể chỉnh sửa trong lần xuất bản tiếp theo. Ngược lại một hệ quản trị CSDL cần phải luôn cập nhật các chỉ mục mà vẫn đảm bảo thời gian xử lý truy vấn không bị ảnh hưởng nghiêm trọng (quá lâu). Nó cần phải phải thực hiện các câu lệnh insert, delete và update nhanh nhất có thể trong khi cố gắng cập nhật cấu trúc chỉ mục index mà không cần phải di chuyển quá nhiều dữ liệu.
-Một cơ sở dữ liệu (CSDL) thông thuường sử dụng kết hợp hai cấu trúc dữ liệu để làm nên chỉ mục: danh sách liên kết đôi (a doubly linked list) và một cây tìm kiếm (a search tree). Hai cấu trúc dữ liệu này giải quyết hầu như tất cả các vấn đề về hiệu suất của cơ sở dữ liệu.
+                                                                                                              • Wikipedia
+
+Bạn có thể thấy ở đây có 2 định nghĩa về khả năng mở rộng. Thứ nhất là về tác động của việc gia tăng lượng tải lên hệ thống và thứ hai là về việc phát triển hệ thống để xử lý nhiều lượng tải hơn.
+
+Định nghĩa thứ hai phổ biến hơn nhiều so với định nghĩa thứ nhất. Khi nói về khả năng mở rộng, người ta thường đề cập đến việc sử dụng phần cứng. Scale-up và scale-out là hai từ khóa riêng biệt được bổ sung gần đây dựa trên những thuật ngữ thông dụng mới như là web-scale.
+
+Nói rộng ra, khả năng mở rộng nói về sự ảnh hưởng đến hiệu năng của những thay đổi môi trường. Phần cứng chỉ là một trong những thông số môi trường có thể thay đổi. Chương này đề cập đến những tham số khác như khối lượng dữ liệu và tải hệ thống. 
